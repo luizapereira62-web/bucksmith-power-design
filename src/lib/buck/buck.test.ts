@@ -1,0 +1,64 @@
+import { describe, expect, it } from "vitest";
+import { CORE_CATALOG } from "./catalog";
+import {
+  computeInductor, PLANILHA_HARMONICS, PLANILHA_INPUTS, PLANILHA_REFERENCE, awgFromDiameter,
+} from "./inductor";
+import { computeSemis, DEFAULT_SEMI, stresses } from "./semis";
+
+describe("Simulação planilha Mathcad × site", () => {
+  const r = computeInductor(PLANILHA_INPUTS);
+
+  for (const ref of PLANILHA_REFERENCE) {
+    it(`${ref.label} bate com a planilha`, () => {
+      const v = r[ref.key] as number;
+      expect(Math.abs(v - ref.value) / Math.max(Math.abs(ref.value), 1e-30)).toBeLessThan(1e-9);
+    });
+  }
+
+  it("harmônicos I_mn batem com a planilha", () => {
+    PLANILHA_HARMONICS.forEach((h, n) => expect(r.Imn[n]).toBeCloseTo(h, 12));
+  });
+
+  it("núcleo e possibilidade iguais à planilha", () => {
+    expect(r.core.name).toBe("EE2005_Mag");
+    expect(r.possibilidade).toBe("OK");
+  });
+
+  it("AWG(diâmetro) segue o laço da planilha", () => {
+    expect(awgFromDiameter(0.016895923047173241)).toBe(33);
+  });
+
+  it("catálogo tem os 17 núcleos da planilha", () => {
+    expect(CORE_CATALOG).toHaveLength(17);
+  });
+});
+
+describe("Semicondutores", () => {
+  // Kit do laboratório: 12 V, 250 µH, 50 kHz, 5 Ω, D = 0,5
+  const base = { ...DEFAULT_SEMI, vin: 12, vout: 6, po: 7.2, f: 50e3, L: 250e-6, rippleVpct: 1 };
+
+  it("ripple e corrente do kit (Lab 3)", () => {
+    const st = stresses(base);
+    expect(st.Io).toBeCloseTo(1.2, 9);
+    expect(st.dIL).toBeCloseTo(0.24, 9);
+    expect(st.mode).toBe("CCM");
+  });
+
+  it("detecta DCM quando L < L_crit", () => {
+    const st = stresses({ ...base, L: 10e-6 });
+    expect(st.Lcrit).toBeCloseTo(25e-6, 12);
+    expect(st.mode).toBe("DCM");
+  });
+
+  it("MOSFET aprovado bloqueia ≥ 1,5·V_in e diodo nunca é de uso geral", () => {
+    const res = computeSemis(base);
+    expect(res.bestHigh.part.vds).toBeGreaterThanOrEqual(18);
+    expect(res.bestDiode?.part.kind).not.toBe("Uso geral");
+  });
+
+  it("síncrono usa MOSFET na chave baixa no lugar do diodo", () => {
+    const res = computeSemis({ ...base, topology: "sincrono" });
+    expect(res.bestDiode).toBeNull();
+    expect(res.bestLow).not.toBeNull();
+  });
+});
