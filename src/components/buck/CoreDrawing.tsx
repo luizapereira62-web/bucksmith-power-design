@@ -74,7 +74,7 @@ export function CoreDrawing({ core, scale, lg, NL, DeIso, perLayer }: Props) {
   // margens para cotas
   const padL = 9 * t + 2;
   const padR = 9 * t + 2;
-  const padT = 7 * t + 2;
+  const padT = 10 * t + 3;
   const frontH = H2 + gapDraw;
   const between = 10 * t + 4;
   const topH = m.C;
@@ -122,7 +122,7 @@ export function CoreDrawing({ core, scale, lg, NL, DeIso, perLayer }: Props) {
         aria-label={`Desenho do núcleo ${core.name}`}
       >
         {/* ===== Vista frontal ===== */}
-        <text x={x0} y={y0 - 4.6 * t} fontSize={F * 1.1 * t} fill="var(--muted-foreground)" fontFamily="IBM Plex Sans, sans-serif">
+        <text x={x0} y={y0 - 7 * t - 1.6} fontSize={F * 1.1 * t} fill="var(--muted-foreground)" fontFamily="IBM Plex Sans, sans-serif">
           Vista frontal (E + E montado)
         </text>
         {/* metade superior */}
