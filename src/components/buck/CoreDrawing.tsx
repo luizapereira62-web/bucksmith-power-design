@@ -15,7 +15,7 @@ interface Props {
   perLayer?: number;
 }
 
-const F = 1.6; // tamanho de fonte das cotas [mm de desenho, já compensado pela escala]
+const F = 2.4; // tamanho de fonte das cotas [mm de desenho, já compensado pela escala]
 
 function DimH({ x1, x2, y, label, s }: { x1: number; x2: number; y: number; label: string; s: number }) {
   const t = 1 / s;
@@ -93,7 +93,7 @@ export function CoreDrawing({ core, scale, lg, NL, DeIso, perLayer }: Props) {
     const clear = Math.min(0.4, ww * 0.05); // folga do carretel
     const winH = 2 * m.H - 2 * clear;
     const geomPerCol = Math.max(1, Math.floor(winH / d));
-    const perCol = perLayer ? Math.max(1, Math.min(geomPerCol, Math.floor(perLayer))) : geomPerCol;
+    const perCol = geomPerCol;
     for (let side = 0; side < 2; side++) {
       for (let k = 0; k < NL; k++) {
         const col = Math.floor(k / perCol);
