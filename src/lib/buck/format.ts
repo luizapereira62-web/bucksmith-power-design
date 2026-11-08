@@ -8,7 +8,7 @@ export function si(x: number, unit = "", digits = 4): string {
   if (!isFinite(x)) return "—";
   if (x === 0) return `0 ${unit}`.trim();
   const a = Math.abs(x);
-  const p = SI.find((p) => a >= p.e * 0.9995) ?? SI[SI.length - 1];
+  const p = SI.find((p) => a >= p.e * 0.9995) ?? SI[SI.length - 1]!;
   return `${trim((x / p.e).toPrecision(digits))} ${p.s}${unit}`.trim();
 }
 

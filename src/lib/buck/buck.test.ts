@@ -16,7 +16,7 @@ describe("Simulação planilha Mathcad × site", () => {
   }
 
   it("harmônicos I_mn batem com a planilha", () => {
-    PLANILHA_HARMONICS.forEach((h, n) => expect(r.Imn[n]).toBeCloseTo(h, 12));
+    PLANILHA_HARMONICS.forEach((h, n) => expect(r.Imn[n]!).toBeCloseTo(h, 12));
   });
 
   it("núcleo e possibilidade iguais à planilha", () => {

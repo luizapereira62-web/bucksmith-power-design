@@ -15,7 +15,7 @@ interface Props {
   perLayer?: number;
 }
 
-const F = 1.6; // tamanho de fonte das cotas [mm de desenho, já compensado pela escala]
+const F = 2.4; // tamanho de fonte das cotas [mm de desenho, já compensado pela escala]
 
 function DimH({ x1, x2, y, label, s }: { x1: number; x2: number; y: number; label: string; s: number }) {
   const t = 1 / s;
@@ -74,7 +74,7 @@ export function CoreDrawing({ core, scale, lg, NL, DeIso, perLayer }: Props) {
   // margens para cotas
   const padL = 9 * t + 2;
   const padR = 9 * t + 2;
-  const padT = 7 * t + 2;
+  const padT = 10 * t + 3;
   const frontH = H2 + gapDraw;
   const between = 10 * t + 4;
   const topH = m.C;
@@ -93,7 +93,7 @@ export function CoreDrawing({ core, scale, lg, NL, DeIso, perLayer }: Props) {
     const clear = Math.min(0.4, ww * 0.05); // folga do carretel
     const winH = 2 * m.H - 2 * clear;
     const geomPerCol = Math.max(1, Math.floor(winH / d));
-    const perCol = perLayer ? Math.max(1, Math.min(geomPerCol, Math.floor(perLayer))) : geomPerCol;
+    const perCol = geomPerCol;
     for (let side = 0; side < 2; side++) {
       for (let k = 0; k < NL; k++) {
         const col = Math.floor(k / perCol);
@@ -103,7 +103,7 @@ export function CoreDrawing({ core, scale, lg, NL, DeIso, perLayer }: Props) {
         const cy = midY - m.H + clear + d / 2 + row * d + (side === 1 ? gapDraw : 0) * 0;
         const over = offX + d / 2 > ww - clear;
         if (over) overflow = true;
-        turns[side].push({ cx, cy, over });
+        turns[side]!.push({ cx, cy, over });
       }
     }
   }
@@ -122,7 +122,7 @@ export function CoreDrawing({ core, scale, lg, NL, DeIso, perLayer }: Props) {
         aria-label={`Desenho do núcleo ${core.name}`}
       >
         {/* ===== Vista frontal ===== */}
-        <text x={x0} y={y0 - 4.6 * t} fontSize={F * 1.1 * t} fill="var(--muted-foreground)" fontFamily="IBM Plex Sans, sans-serif">
+        <text x={x0} y={y0 - 7 * t - 1.6} fontSize={F * 1.1 * t} fill="var(--muted-foreground)" fontFamily="IBM Plex Sans, sans-serif">
           Vista frontal (E + E montado)
         </text>
         {/* metade superior */}
