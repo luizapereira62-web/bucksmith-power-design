@@ -96,10 +96,10 @@ const byLoss = <T extends { ok: boolean; Ptot: number }>(a: T, b: T) =>
   a.ok === b.ok ? a.Ptot - b.Ptot : a.ok ? -1 : 1;
 
 export function nextStandardCap(uF: number) {
-  return STD_CAPACITORS_uF.find((c) => c >= uF) ?? STD_CAPACITORS_uF[STD_CAPACITORS_uF.length - 1];
+  return STD_CAPACITORS_uF.find((c) => c >= uF) ?? STD_CAPACITORS_uF[STD_CAPACITORS_uF.length - 1]!;
 }
 export function capacitorVoltage(vout: number) {
-  return CAPACITOR_VOLTAGES.find((v) => v >= 1.5 * vout) ?? CAPACITOR_VOLTAGES[CAPACITOR_VOLTAGES.length - 1];
+  return CAPACITOR_VOLTAGES.find((v) => v >= 1.5 * vout) ?? CAPACITOR_VOLTAGES[CAPACITOR_VOLTAGES.length - 1]!;
 }
 
 export function computeSemis(s: SemiInputs) {
@@ -117,9 +117,9 @@ export function computeSemis(s: SemiInputs) {
     dVo, esrMax: dVo / st.dIL, Irms: st.dIL / Math.sqrt(12),
   };
 
-  const bestHigh = highSide[0];
-  const bestLow = s.topology === "sincrono" ? lowSide[0] : null;
-  const bestDiode = s.topology === "regular" ? diodes[0] : null;
+  const bestHigh = highSide[0]!;
+  const bestLow = s.topology === "sincrono" ? lowSide[0]! : null;
+  const bestDiode = s.topology === "regular" ? diodes[0]! : null;
   const Psemis = bestHigh.Ptot + (bestLow?.Ptot ?? 0) + (bestDiode?.Ptot ?? 0);
 
   const warnings: string[] = [];

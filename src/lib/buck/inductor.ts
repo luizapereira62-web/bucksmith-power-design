@@ -176,7 +176,7 @@ export function computeInductor(inp: DesignInputs): InductorResult {
     const F_RS = (Math.sinh(2 * A * s) + Math.sin(2 * A * s)) / (Math.cosh(2 * A * s) - Math.cos(2 * A * s));
     const F_RP = (Math.sinh(A * s) - Math.sin(A * s)) / (Math.cosh(A * s) + Math.cos(A * s));
     const F_Rn = A * s * (F_RS + (2 * (Nl * Nl - 1) * F_RP) / 3);
-    const F_Rhca = 0.5 * F_Rn * Math.pow(Imn[n] / ILrms, 2);
+    const F_Rhca = 0.5 * F_Rn * Math.pow(Imn[n]! / ILrms, 2);
     FRhca += F_Rhca;
     caRows.push({ n, F_RS, F_RP, F_Rn, F_Rhca });
   }

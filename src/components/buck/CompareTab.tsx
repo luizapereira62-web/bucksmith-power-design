@@ -9,7 +9,7 @@ export function CompareTab({ onLoad }: { onLoad: () => void }) {
   const r = useMemo(() => computeInductor(PLANILHA_INPUTS), []);
   const rows = [
     ...PLANILHA_REFERENCE.map((ref) => ({ label: ref.label, unit: ref.unit, ref: ref.value, site: r[ref.key] as number })),
-    ...PLANILHA_HARMONICS.slice(1).map((h, i) => ({ label: `I_mn[${i + 1}]`, unit: "A", ref: h, site: r.Imn[i + 1] })),
+    ...PLANILHA_HARMONICS.slice(1).map((h, i) => ({ label: `I_mn[${i + 1}]`, unit: "A", ref: h, site: r.Imn[i + 1]! })),
   ];
   const err = (a: number, b: number) => (Math.abs(b) < 1e-15 ? Math.abs(a - b) : Math.abs(a - b) / Math.abs(b));
   const tol = (row: { ref: number; site: number }) => (Math.abs(row.ref) < 1e-15 ? Math.abs(row.site - row.ref) < 1e-15 : err(row.site, row.ref) < 1e-6);

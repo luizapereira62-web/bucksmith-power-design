@@ -47,7 +47,7 @@ export const CORE_CATALOG: Core[] = [
 ];
 
 export function findCore(name: string): Core {
-  return CORE_CATALOG.find((c) => c.name === name) ?? CORE_CATALOG[0];
+  return CORE_CATALOG.find((c) => c.name === name) ?? CORE_CATALOG[0]!;
 }
 
 /** Checa coerência geométrica das medidas mecânicas (para o desenho). */

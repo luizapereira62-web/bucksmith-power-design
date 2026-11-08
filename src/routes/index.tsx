@@ -273,7 +273,7 @@ function Index() {
                           { label: "R_wcc", value: si(r.Rwcc, "Ω"), formula: "(ρ_w/N_fios)·4·l_w·10^-2/(π·(D_i·10^-2)²)" },
                           { label: "P_wcc", value: si(r.Pwcc, "W"), formula: "IL_cc²·R_wcc" },
                           { label: "A (normalizado)", value: n(r.A, 6), formula: "(π/4)^(3/4)·(D_i/δ)·√d_p" },
-                          ...r.caRows.map((c) => ({ label: `F_R[${c.n}] · I_mn[${c.n}]`, value: `${n(c.F_Rn, 5)} · ${si(r.Imn[c.n], "A", 4)}`, formula: "A·√n·(F_RS + 2(N_l²−1)F_RP/3)" })),
+                          ...r.caRows.map((c) => ({ label: `F_R[${c.n}] · I_mn[${c.n}]`, value: `${n(c.F_Rn, 5)} · ${si(r.Imn[c.n]!, "A", 4)}`, formula: "A·√n·(F_RS + 2(N_l²−1)F_RP/3)" })),
                           { label: "F_Rhca", value: n(r.FRhca, 6), formula: "Σ ½·F_Rn·(I_mn/IL_rms)²" },
                           { label: "P_wca", value: si(r.Pwca, "W"), formula: "P_wcc·F_Rhca" },
                           { label: "P_w", value: si(r.Pw, "W"), formula: "P_wcc + P_wca" },
