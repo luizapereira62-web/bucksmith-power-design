@@ -33,6 +33,18 @@ describe("Simulação planilha Mathcad × site", () => {
   });
 });
 
+describe("Espiras no modo conversor", () => {
+  it("com L informado, P_o = 6 W dá as mesmas 28 espiras da planilha", () => {
+    const r = computeInductor({ ...PLANILHA_INPUTS, mode: "conversor", Lmode: "informado", vin: 12, vout: 6, po: 6 });
+    expect(r.NL).toBe(28);
+  });
+  it("espiras mudam quando a potência muda", () => {
+    const a = computeInductor({ ...PLANILHA_INPUTS, mode: "conversor", Lmode: "informado", po: 6 });
+    const b = computeInductor({ ...PLANILHA_INPUTS, mode: "conversor", Lmode: "informado", po: 9 });
+    expect(b.NL).not.toBe(a.NL);
+  });
+});
+
 describe("Semicondutores", () => {
   // Kit do laboratório: 12 V, 250 µH, 50 kHz, 5 Ω, D = 0,5
   const base = { ...DEFAULT_SEMI, vin: 12, vout: 6, po: 7.2, f: 50e3, L: 250e-6, rippleVpct: 1 };
