@@ -22,6 +22,8 @@ export interface DesignInputs {
   vout: number;
   po: number;
   rippleVpct: number; // ΔV_o em % de V_out
+  /** modo conversor: L informado (como na planilha) ou calculado pelo ΔI_L */
+  Lmode?: "informado" | "ripple";
   // projeto
   Kw: number;
   J: number; // A/cm²
@@ -75,6 +77,10 @@ export function deriveOperatingPoint(inp: DesignInputs) {
   }
   const Io = inp.po / inp.vout;
   const D = inp.vout / inp.vin;
+  if ((inp.Lmode ?? "informado") === "informado") {
+    // igual à planilha: L é dado de entrada e IL_rms ≈ IL_cc
+    return { L: inp.L, ILcc: Io, ILrms: Io, Dmax: D };
+  }
   const dIL = (inp.ripplePct / 100) * Io;
   const L = (inp.vout * (1 - D)) / (dIL * inp.f);
   return { L, ILcc: Io, ILrms: Math.sqrt(Io * Io + (dIL * dIL) / 12), Dmax: D };
@@ -212,7 +218,7 @@ export const PLANILHA_INPUTS: DesignInputs = {
 export const DEFAULT_INPUTS: DesignInputs = {
   ...PLANILHA_INPUTS,
   mode: "conversor",
-  vin: 12, vout: 6, po: 7.2, ripplePct: 20, rippleVpct: 1, f: 50e3,
+  vin: 12, vout: 6, po: 7.2, ripplePct: 20, rippleVpct: 1, f: 50e3, Lmode: "informado",
   awgMode: "auto", coreMode: "auto",
 };
 

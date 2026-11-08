@@ -88,7 +88,7 @@ export function InputsPanel({ inp, set, semi, setSemi }: Props) {
       </div>
       <p className="-mt-2 text-xs text-muted-foreground">
         {conv
-          ? "Informe tensões e potência: L, correntes e D são calculados."
+          ? "Informe tensões e potência: IL e D são calculados. L pode ser informado (como na planilha) ou calculado pelo ΔI_L."
           : "Informe L, IL e D diretamente, exatamente como no Mathcad."}
       </p>
 
@@ -99,6 +99,15 @@ export function InputsPanel({ inp, set, semi, setSemi }: Props) {
         <NumField label="Frequência f" unit="kHz" scale={1e3} value={inp.f} onChange={(v) => set("f", v)} />
         <NumField label="ΔI_L (% de IL_cc)" unit="%" value={inp.ripplePct} onChange={(v) => set("ripplePct", v)} />
         <NumField label="ΔV_o (% de V_out)" unit="%" value={inp.rippleVpct} onChange={(v) => set("rippleVpct", v)} />
+        {conv && (
+          <>
+            <SelectField label="Indutância" value={inp.Lmode ?? "informado"} onChange={(v) => set("Lmode", v as DesignInputs["Lmode"])}>
+              <option value="informado">Informar L</option>
+              <option value="ripple">Calcular pelo ΔI_L</option>
+            </SelectField>
+            <NumField label="Indutância L" unit="µH" scale={1e-6} value={inp.L} disabled={inp.Lmode === "ripple"} onChange={(v) => set("L", v)} />
+          </>
+        )}
         {!conv && (
           <>
             <NumField label="Indutância L" unit="µH" scale={1e-6} value={inp.L} onChange={(v) => set("L", v)} />
