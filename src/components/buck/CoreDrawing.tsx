@@ -103,7 +103,7 @@ export function CoreDrawing({ core, scale, lg, NL, DeIso, perLayer }: Props) {
         const cy = midY - m.H + clear + d / 2 + row * d + (side === 1 ? gapDraw : 0) * 0;
         const over = offX + d / 2 > ww - clear;
         if (over) overflow = true;
-        turns[side].push({ cx, cy, over });
+        turns[side]!.push({ cx, cy, over });
       }
     }
   }
