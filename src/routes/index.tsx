@@ -148,7 +148,7 @@ function Index() {
                 </div>
 
                 <div className="mt-4 rounded-xl border bg-background/80 p-4 shadow-sm sm:p-5">
-                  <TabsContent value="resumo" className="space-y-6">
+                  <TabsContent forceMount value="resumo" className="space-y-6 data-[state=inactive]:hidden print:!block print:break-before-page">
                     <Alerts items={[...r.warnings, ...(s?.warnings ?? [])]} okText="Todas as verificações passaram (k_u < 0,4, J dentro do limite, CCM)." />
                     <div className="grid gap-6 xl:grid-cols-2">
                       <Section title="Corrente no indutor">
@@ -192,7 +192,7 @@ function Index() {
                     </Section>
                   </TabsContent>
 
-                  <TabsContent value="fio" className="space-y-6">
+                  <TabsContent forceMount value="fio" className="space-y-6 data-[state=inactive]:hidden print:!block print:break-before-page">
                     <Section title="2 · Escolha do fio" hint="Efeito pelicular limita o diâmetro; usa-se 35% de 2δ.">
                       <StepTable
                         rows={[
@@ -214,7 +214,7 @@ function Index() {
                     </Section>
                   </TabsContent>
 
-                  <TabsContent value="nucleo" className="space-y-6">
+                  <TabsContent forceMount value="nucleo" className="space-y-6 data-[state=inactive]:hidden print:!block print:break-before-page">
                     <Section title="3 · Escolha do núcleo">
                       <StepTable
                         rows={[
@@ -235,7 +235,7 @@ function Index() {
                     </Section>
                   </TabsContent>
 
-                  <TabsContent value="execucao" className="space-y-6">
+                  <TabsContent forceMount value="execucao" className="space-y-6 data-[state=inactive]:hidden print:!block print:break-before-page">
                     <Section title="4 · Possibilidade de execução" hint="O cobre com isolante deve ocupar menos de 40% da janela.">
                       <StepTable
                         rows={[
@@ -251,7 +251,7 @@ function Index() {
                     </Section>
                   </TabsContent>
 
-                  <TabsContent value="perdas" className="space-y-6">
+                  <TabsContent forceMount value="perdas" className="space-y-6 data-[state=inactive]:hidden print:!block print:break-before-page">
                     <Section title="5.1 · Perdas no núcleo">
                       <StepTable
                         rows={[
@@ -286,7 +286,7 @@ function Index() {
                     </Section>
                   </TabsContent>
 
-                  <TabsContent value="desenho" className="space-y-4">
+                  <TabsContent forceMount value="desenho" className="space-y-4 data-[state=inactive]:hidden print:!block print:break-before-page">
                     <Section
                       title={`Núcleo ${r.core.name.replace("_", " ")} — ${r.NL} espiras de ${r.Nfios}× AWG ${r.awgUsado}`}
                       hint="Cotas em mm. Cobre em laranja; gap (exagerado se < 0,25 mm) em destaque. Espiras em vermelho não cabem."
@@ -322,7 +322,7 @@ function Index() {
                     </Section>
                   </TabsContent>
 
-                  <TabsContent value="semis">
+                  <TabsContent forceMount value="semis" className=" data-[state=inactive]:hidden print:!block print:break-before-page">
                     {s ? (
                       <SemisTab s={s} vin={inp.vin} vMargin={semi.vMargin} iMargin={semi.iMargin} tAmb={semi.tAmb} sync={semi.topology === "sincrono"} />
                     ) : (
@@ -330,11 +330,11 @@ function Index() {
                     )}
                   </TabsContent>
 
-                  <TabsContent value="conferencia">
+                  <TabsContent forceMount value="conferencia" className=" data-[state=inactive]:hidden no-print">
                     <CompareTab onLoad={() => { setInp(PLANILHA_INPUTS); setTab("resumo"); }} />
                   </TabsContent>
 
-                  <TabsContent value="catalogo">
+                  <TabsContent forceMount value="catalogo" className=" data-[state=inactive]:hidden no-print">
                     <div className="overflow-x-auto rounded-lg border bg-card">
                       <table className="w-full min-w-[720px] text-sm">
                         <thead className="bg-muted text-left text-xs text-muted-foreground">
