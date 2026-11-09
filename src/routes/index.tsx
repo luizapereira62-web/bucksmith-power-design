@@ -303,7 +303,7 @@ function Index() {
                       <div className="overflow-x-auto rounded-lg border bg-card p-3 print:hidden">
                         <CoreDrawing core={r.core} scale={zoom} lg={r.lg} NL={r.NL} DeIso={r.DeIso} perLayer={r.Ncamadas} />
                       </div>
-                      <div className="hidden space-y-2 print:block">
+                      <div className="print-1to1 hidden space-y-2 print:block">
                         <p className="text-xs">Escala 1:1 — imprima em 100% e confira com a régua.</p>
                         <Ruler />
                         <CoreDrawing core={r.core} scale={1} lg={r.lg} NL={r.NL} DeIso={r.DeIso} perLayer={r.Ncamadas} />
