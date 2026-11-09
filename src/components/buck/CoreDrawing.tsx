@@ -204,7 +204,7 @@ export function CoreDrawing({ core, scale, lg, NL, DeIso, perLayer }: Props) {
 
       {(issues.length > 0 || overflow) && (
         <ul className="space-y-1 text-sm text-destructive">
-          {overflow && <li>As espiras não cabem na janela (círculos em vermelho) — escolha um núcleo maior.</li>}
+          {overflow && <li>Aviso de montagem: o k_u compara só áreas, mas com feixes redondos arrumados em colunas as espiras em vermelho não cabem na largura da janela. Considere o núcleo seguinte ou menos fios por feixe.</li>}
           {issues.map((i) => (
             <li key={i}>{i}</li>
           ))}

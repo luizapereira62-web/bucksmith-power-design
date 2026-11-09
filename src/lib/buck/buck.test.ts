@@ -74,3 +74,11 @@ describe("Semicondutores", () => {
     expect(res.bestLow).not.toBeNull();
   });
 });
+
+describe("ΔI_L coerente com L no modo conversor", () => {
+  it("ΔI_L = V_o(1−D)/(L·f) e ΔB acompanha", () => {
+    const r = computeInductor({ ...PLANILHA_INPUTS, mode: "conversor", Lmode: "informado", vin: 24, vout: 5, po: 10, f: 50e3 });
+    expect(r.dIL).toBeCloseTo((5 * (1 - 5 / 24)) / (250e-6 * 50e3), 12);
+    expect(r.dB).toBeCloseTo((0.3 * r.dIL) / r.ILpeak, 12);
+  });
+});
