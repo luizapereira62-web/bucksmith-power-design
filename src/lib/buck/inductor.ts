@@ -108,7 +108,10 @@ export function computeInductor(inp: DesignInputs): InductorResult {
   const warnings: string[] = [];
   const { L, ILcc, ILrms, Dmax } = deriveOperatingPoint(inp);
   const f = inp.f;
-  const dIL = (ILcc * inp.ripplePct) / 100;
+  // Conversor com L informado: ΔI_L sai do próprio L (V_o(1−D)/(L·f)), igual ao estágio de semicondutores.
+  const dIL = inp.mode === "conversor" && (inp.Lmode ?? "informado") === "informado"
+    ? (inp.vout * (1 - Dmax)) / (L * f)
+    : (ILcc * inp.ripplePct) / 100;
   const ILpeak = ILcc + dIL / 2;
   const { Kw, J, Bmax } = inp;
 

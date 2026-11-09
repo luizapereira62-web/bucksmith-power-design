@@ -65,9 +65,9 @@ function Index() {
   }, [inp]);
 
   const r = useMemo(() => (problem ? null : computeInductor(inp)), [inp, problem]);
-  const semiOk = r && inp.vin > inp.vout && inp.vout > 0 && inp.po > 0 && inp.rippleVpct > 0;
+  const semiOk = r && (inp.mode === "planilha" || (inp.vin > inp.vout && inp.vout > 0 && inp.po > 0)) && inp.rippleVpct > 0;
   const s = useMemo(
-    () => (r && semiOk ? computeSemis({ ...semi, vin: inp.vin, vout: inp.vout, po: inp.po, f: inp.f, L: r.L, rippleVpct: inp.rippleVpct }) : null),
+    () => (r && semiOk ? computeSemis({ ...semi, vin: inp.vin, ...(inp.mode === "planilha" ? { vout: r.Dmax * inp.vin, po: r.Dmax * inp.vin * r.ILcc } : { vout: inp.vout, po: inp.po }), f: inp.f, L: r.L, rippleVpct: inp.rippleVpct }) : null),
     [r, semiOk, semi, inp],
   );
 
