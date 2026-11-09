@@ -148,7 +148,7 @@ function Index() {
                 </div>
 
                 <div className="mt-4 rounded-xl border bg-background/80 p-4 shadow-sm sm:p-5">
-                  <TabsContent forceMount value="resumo" className="space-y-6 data-[state=inactive]:hidden print:!block print:break-before-page">
+                  <TabsContent forceMount value="resumo" className="space-y-6 data-[state=inactive]:hidden print:!block">
                     <Alerts items={[...r.warnings, ...(s?.warnings ?? [])]} okText="Todas as verificações passaram (k_u < 0,4, J dentro do limite, CCM)." />
                     <div className="grid gap-6 xl:grid-cols-2">
                       <Section title="Corrente no indutor">
