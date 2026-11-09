@@ -142,4 +142,15 @@
   .no-print {
     display: none !important;
   }
+  html, body { width: auto !important; min-width: 0 !important; }
+  main { display: block !important; max-width: none !important; padding: 0 !important; }
+  .overflow-x-auto, .overflow-auto, .overflow-hidden { overflow: visible !important; }
+  .sticky { position: static !important; }
+  svg { max-width: 100% !important; height: auto; }
+  table { width: 100% !important; table-layout: auto; font-size: 9pt; word-break: break-word; }
+  .recharts-responsive-container, .recharts-wrapper { max-width: 100% !important; }
+  .shadow-sm { box-shadow: none !important; }
+  tr, .break-inside-avoid { break-inside: avoid; }
+  /* desenho 1:1 não pode encolher */
+  .print-1to1 svg { max-width: none !important; }
 }
